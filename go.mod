@@ -20,7 +20,7 @@ require (
 	k8s.io/client-go v0.37.3
 	mvdan.cc/sh/v3 v3.15.0
 	sigs.k8s.io/yaml v1.6.0
-	software.sslmate.com/src/go-pkcs12 v0.7.4
+	software.sslmate.com/src/go-pkcs12 v0.8.0
 )
 
 require (
