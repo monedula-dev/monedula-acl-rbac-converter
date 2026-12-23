@@ -6,6 +6,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- **Go 1.27.5 and `golang.org/x/net` v0.64.0** (from v0.63.0), clearing the
+  16 advisories `govulncheck` reported against a build with Go 1.27.0, among
+  them GO-2026-7051 and GO-2026-7052. `go.mod` gains a `toolchain go1.27.5`
+  line, so building from a checkout with an older Go downloads 1.27.5 by
+  default; the minimum stays 1.27.0. With `GOTOOLCHAIN=local`, install Go
+  1.27.5 or newer yourself. `golang.org/x/crypto` moves to v0.60.0, which
+  `x/net` requires.
+
 ### Changed
 
 - **The documentation moved to
