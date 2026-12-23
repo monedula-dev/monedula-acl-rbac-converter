@@ -103,3 +103,24 @@ jobs:
           distribution: goreleaser
           version: '~> v2'
           args: check
+
+  # The single status check that the ruleset on main requires (and that
+  # Dependabot auto-merge waits for). Requiring the matrix jobs one by one would
+  # leave a new cell ungated, or block every PR on a removed one, whenever the
+  # matrix changes. Add any new job to `needs` here, or it will not gate merges.
+  ci-ok:
+    if: always()
+    needs:
+      - test
+    runs-on: ubuntu-latest
+    steps:
+      # Anything but `success` fails the gate, including `skipped` and
+      # `cancelled`, so a job that never ran cannot read as a pass.
+      - name: Every needed job succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "job results: $RESULTS"
+          for r in $RESULTS; do
+            [ "$r" = success ] || exit 1
+          done

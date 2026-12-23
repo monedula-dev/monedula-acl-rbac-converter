@@ -4,8 +4,8 @@ go 1.26.11
 
 require (
 	github.com/creack/pty v1.1.24
-	github.com/moby/moby/api v1.57.0
-	github.com/pavlo-v-chernykh/keystore-go/v4 v4.5.0
+	github.com/moby/moby/api v1.57.1
+	github.com/pavlo-v-chernykh/keystore-go/v4 v4.6.0
 	github.com/santhosh-tekuri/jsonschema/v5 v5.3.1
 	github.com/spf13/cobra v1.10.2
 	github.com/testcontainers/testcontainers-go v0.45.0
@@ -13,8 +13,8 @@ require (
 	github.com/twmb/franz-go v1.22.4
 	github.com/twmb/franz-go/pkg/kadm v1.20.1
 	github.com/twmb/franz-go/pkg/kfake v0.0.0-20261109062748-d6ea02a174bc
-	github.com/twmb/franz-go/pkg/kmsg v1.15.2
-	golang.org/x/term v0.48.0
+	github.com/twmb/franz-go/pkg/kmsg v1.15.3
+	golang.org/x/term v0.49.0
 	gopkg.in/yaml.v3 v3.0.1
 	k8s.io/apimachinery v0.37.3
 	k8s.io/client-go v0.37.3
@@ -101,7 +101,7 @@ require (
 	golang.org/x/mod v0.43.0 // indirect
 	golang.org/x/net v0.62.0 // indirect
 	golang.org/x/oauth2 v0.38.0 // indirect
-	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
 	golang.org/x/text v0.44.0 // indirect
 	golang.org/x/time v0.16.0 // indirect
 	google.golang.org/protobuf v1.36.12 // indirect
