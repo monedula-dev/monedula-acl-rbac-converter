@@ -3,9 +3,12 @@
 # passes (ruleset on main); this workflow just switches it on.
 #
 # Policy:
-#   - patch updates: always
-#   - minor updates: except k8s.io/* and sigs.k8s.io/* — those modules are
-#     v0.x, where a "minor" bump is a new Kubernetes release
+#   - patch and minor updates: yes, except k8s.io/* and sigs.k8s.io/*
+#   - k8s.io/* and sigs.k8s.io/*: never, not even patches. A v0.x "minor" bump
+#     there is a new Kubernetes release, and update-type cannot be trusted to
+#     tell the two apart: Dependabot has labelled a rebased grouped PR as a
+#     patch to 0.37.4 while its diff moved to 0.38.0
+#     (monedula-acl-rbac-converter#45)
 #   - major updates: never
 #
 # Human PRs are deliberately out of scope.
@@ -30,9 +33,9 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Enable auto-merge
         if: >-
-          steps.meta.outputs.update-type == 'version-update:semver-patch' ||
-          (steps.meta.outputs.update-type == 'version-update:semver-minor' &&
-           !contains(steps.meta.outputs.dependency-names, 'k8s.io/'))
+          !contains(steps.meta.outputs.dependency-names, 'k8s.io/') &&
+          (steps.meta.outputs.update-type == 'version-update:semver-patch' ||
+           steps.meta.outputs.update-type == 'version-update:semver-minor')
         run: gh pr merge --auto --squash "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}

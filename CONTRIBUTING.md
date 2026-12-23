@@ -5,7 +5,7 @@ minimum so you can land a PR quickly.
 
 ## Development setup
 
-- Go 1.26+ (matches `go.mod`).
+- Go 1.27+ (matches `go.mod`).
 - A POSIX shell or PowerShell. The Makefile uses `go run` for any
   cross-platform helpers; everything else is `go ...`.
 
@@ -37,7 +37,7 @@ regression index, and the coverage policy.
   — the same checks CI runs, including the gofmt gate. Running only `go vet`
   locally is not enough (a PR can pass that and still fail CI). Install the
   linter with
-  `go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.12.2`.
+  `go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0`.
 - Tests first when fixing a bug or adding behavior. See
   `pkg/aclrbac/extract/text/text_test.go` for the table-driven style
   used throughout.

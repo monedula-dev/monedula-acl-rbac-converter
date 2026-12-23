@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   README is now a short landing page that links to it, and the root
   `--help`, QUICKSTART.md and the release notes point there instead of to
   README sections.
+- **Minimum Go version** raised to 1.27.0 (from 1.26.11) in `go.mod`, which
+  the Kubernetes 0.38 client libraries require. This only affects building
+  from source. CI and releases now build with the newest `1.27.x`, and
+  golangci-lint moves to v2.15.0, since v2.12.2 cannot load Go 1.27 packages.
 
 ## [0.20.0] - 2026-11-12
 

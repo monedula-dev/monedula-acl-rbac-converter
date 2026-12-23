@@ -6,7 +6,7 @@ a real cluster.
 
 ## Prerequisites
 
-- Go 1.26+ (only to build the binary; the binary itself has no
+- Go 1.27+ (only to build the binary; the binary itself has no
   runtime dependencies).
 - `git`.
 
