@@ -24,7 +24,7 @@ linters:
     # Hygiene.
     - misspell       # common misspellings
     - unconvert      # unnecessary type conversions
-    - copyloopvar    # Go 1.22+ implicit per-iteration copy (we're on 1.26)
+    - copyloopvar    # Go 1.22+ implicit per-iteration copy (we're on 1.27)
 
   settings:
     errcheck:

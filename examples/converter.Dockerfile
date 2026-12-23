@@ -9,7 +9,7 @@
 # as `monedula-acl-rbac` and bash/diff are available for the golden check.
 
 # --- build stage -------------------------------------------------------------
-FROM golang:1.26 AS build
+FROM golang:1.27 AS build
 WORKDIR /src
 
 # Module graph first for cache-friendly rebuilds.

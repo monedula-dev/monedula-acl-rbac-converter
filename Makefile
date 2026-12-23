@@ -41,7 +41,7 @@ lint:
 	go vet ./...
 	@command -v golangci-lint >/dev/null 2>&1 || { \
 		echo "ERROR: golangci-lint not found, but CI runs it (incl. the gofmt gate)."; \
-		echo "Install: go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.12.2"; \
+		echo "Install: go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0"; \
 		exit 1; \
 	}
 	golangci-lint run ./...
