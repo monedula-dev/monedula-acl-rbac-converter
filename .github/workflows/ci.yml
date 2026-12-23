@@ -25,8 +25,8 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-go@v7
         with:
-          go-version: '1.26.x'
-          # Resolve 1.26.x against setup-go's version manifest, not the Go
+          go-version: '1.27.x'
+          # Resolve 1.27.x against setup-go's version manifest, not the Go
           # cached on the runner image, which lags patch releases. setup-go
           # sets GOTOOLCHAIN=local, so a stale Go fails go.mod's minimum.
           check-latest: true
@@ -46,9 +46,9 @@ jobs:
           # golangci-lint-action v7 is required for golangci-lint v2.x.
           # Keep `version` in sync with .pre-commit-config.yaml's
           # golangci-lint repo `rev:`.
-          version: v2.12.2
+          version: v2.15.0
           # `goinstall` compiles the linter with the project's Go
-          # toolchain (1.26.x via setup-go above) rather than pulling
+          # toolchain (1.27.x via setup-go above) rather than pulling
           # a precompiled binary. Avoids the
           #   "Go language version used to build golangci-lint is
           #    lower than the targeted Go version"

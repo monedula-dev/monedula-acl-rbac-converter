@@ -48,7 +48,7 @@ cd examples/text-dump
 
 ## Building from source
 
-With Go 1.26.11 or newer:
+With Go 1.27 or newer:
 
 ```bash
 git clone https://github.com/monedula-dev/monedula-acl-rbac-converter.git
